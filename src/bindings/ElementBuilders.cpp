@@ -199,8 +199,7 @@ void registerRectangleElement(sol::table& module) {
         "RectangleBuilder", sol::no_constructor, "begin", &CRectangleBuilder::begin, "color",
         [](CSharedPointer<CRectangleBuilder> self, const sol::object& color) { return self->color(luaToColorFn(color, "RectangleBuilder.color")); }, "borderColor",
         [](CSharedPointer<CRectangleBuilder> self, const sol::object& color) { return self->borderColor(luaToColorFn(color, "RectangleBuilder.borderColor")); }, "borderGradient",
-        [](CSharedPointer<CRectangleBuilder> self, const sol::object& gradient) { return self->borderGradient(luaToGradientFn(gradient)); }, "rounding",
-        &CRectangleBuilder::rounding, "borderThickness", &CRectangleBuilder::borderThickness, "size",
+        [](CSharedPointer<CRectangleBuilder> self, int rounding) { return self->rounding(rounding); }, "borderThickness", &CRectangleBuilder::borderThickness, "size",
         [](CSharedPointer<CRectangleBuilder> self, CDynamicSize size) { return self->size(std::move(size)); }, "commence", &CRectangleBuilder::commence);
 
     module.new_usertype<CRectangleElement>(
@@ -244,7 +243,7 @@ void registerImageElement(sol::table& module) {
         "ImageBuilder", sol::no_constructor, "begin", &CImageBuilder::begin, "path",
         [](CSharedPointer<CImageBuilder> self, const std::string& path) { return self->path(std::string{path}); }, "icon", &CImageBuilder::icon, "data",
         [](CSharedPointer<CImageBuilder> self, const sol::object& data) { return self->data(luaToBytes(data)); }, "a", &CImageBuilder::a, "fitMode", &CImageBuilder::fitMode,
-        "sync", &CImageBuilder::sync, "rounding", &CImageBuilder::rounding, "size",
+        "sync", &CImageBuilder::sync, "rounding", [](CSharedPointer<CImageBuilder> self, int rounding) { return self->rounding(rounding); }, "size",
         [](CSharedPointer<CImageBuilder> self, CDynamicSize size) { return self->size(std::move(size)); }, "commence", &CImageBuilder::commence);
     module.new_usertype<CImageElement>("ImageElement", sol::no_constructor, sol::base_classes, sol::bases<IElement>(), "rebuild", &CImageElement::rebuild, "size",
                                        &CImageElement::size);
